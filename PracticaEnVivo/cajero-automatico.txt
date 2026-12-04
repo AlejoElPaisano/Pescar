@@ -1,0 +1,34 @@
+INICIO
+    DEFINIR pinCorrecto, pinIngresado, entradaMonto COMO TEXTO
+    DEFINIR saldo, monto COMO NUMERO
+
+    pinCorrecto <- "7777"
+    saldo <- 100000
+
+    MOSTRAR "Ingrese su PIN:"
+    LEER pinIngresado
+
+    SI pinIngresado = pinCorrecto ENTONCES
+        MOSTRAR "Ingrese el monto a retirar:"
+        LEER entradaMonto
+
+        SI ES_NUMERO(entradaMonto) ENTONCES
+            monto <- CONVERTIR_A_NUMERO(entradaMonto)
+
+            SI monto > 0 ENTONCES
+                SI monto <= saldo ENTONCES
+                    saldo <- saldo - monto
+                    MOSTRAR "Extracción exitosa. Saldo restante: $", saldo
+                SINO
+                    MOSTRAR "Operación rechazada: saldo insuficiente."
+                FIN SI
+            SINO
+                MOSTRAR "Operación rechazada: el monto debe ser mayor que cero."
+            FIN SI
+        SINO
+            MOSTRAR "Operación rechazada: debe ingresar un monto numérico."
+        FIN SI
+    SINO
+        MOSTRAR "PIN incorrecto. Operación finalizada."
+    FIN SI
+FIN
