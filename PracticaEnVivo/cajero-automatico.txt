@@ -1,9 +1,9 @@
 INICIO
-    DEFINIR pinCorrecto, pinIngresado, entradaMonto COMO TEXTO
-    DEFINIR saldo, monto COMO NUMERO
+    DEFINIR pinCorrecto, pinIngresado, entradaMonto (Texto)
+    DEFINIR saldo, monto (Numero)
 
-    pinCorrecto <- "7777"
-    saldo <- 100000
+    pinCorrecto -> "0192"
+    saldo -> 100000
 
     MOSTRAR "Ingrese su PIN:"
     LEER pinIngresado
@@ -13,11 +13,11 @@ INICIO
         LEER entradaMonto
 
         SI ES_NUMERO(entradaMonto) ENTONCES
-            monto <- CONVERTIR_A_NUMERO(entradaMonto)
+            monto -> CONVERTIR_A_NUMERO(entradaMonto)
 
             SI monto > 0 ENTONCES
                 SI monto <= saldo ENTONCES
-                    saldo <- saldo - monto
+                    saldo -> saldo - monto
                     MOSTRAR "Extracción exitosa. Saldo restante: $", saldo
                 SINO
                     MOSTRAR "Operación rechazada: saldo insuficiente."

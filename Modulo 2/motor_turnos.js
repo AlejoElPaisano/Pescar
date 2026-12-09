@@ -13,7 +13,7 @@ let agendaAbierta = true;
 
 if (escenarioPrueba === "B") {
   esClienteVIP = true;
-  codigoCuponIngresado = "PROMO20";
+  codigoCuponIngresado = "APicoYPala2026";
   cuposDisponiblesDia = 5;
 } else if (escenarioPrueba === "C") {
   cuposDisponiblesDia = 0;
@@ -39,9 +39,9 @@ console.log(`Cupos restantes: ${cuposDisponiblesDia}`);
 if (reservaAutorizada === true) {
   let porcentajeDescuento = 0;
 
-  if (esClienteVIP === true || codigoCuponIngresado === "PROMO20") {
+  if (esClienteVIP === true || codigoCuponIngresado === "APicoYPala2026") {
     porcentajeDescuento = 0.20;
-    console.log(`[DESCUENTO] Se aplica un 20% por cliente VIP o cupón PROMO20.`);
+    console.log(`[DESCUENTO] Se aplica un 20% por cliente VIP o cupón APicoYPala2026.`);
   } else {
     console.log(`[TARIFA ESTÁNDAR] No se aplica descuento.`);
   }
