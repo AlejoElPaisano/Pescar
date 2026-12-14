@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Plomo — Herrería y Visitas a Domicilio</title>
+  <!-- Favicon F2: Yunque Incandescente -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27%2314171D%27%20stroke%3D%27%23334155%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M32%2010L34%2015.5L39.5%2017.5L34%2019.5L32%2025L30%2019.5L24.5%2017.5L30%2015.5Z%27%20fill%3D%27%23FBBF24%27%2F%3E%3Cpath%20d%3D%27M8%2029H48L56%2033L46%2038H41V46L48%2052V56H16V52L23%2046V38H17C11%2038%207%2034.5%208%2029Z%27%20fill%3D%27%23E85D24%27%20stroke%3D%27%23FDBA74%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado e identidad de marca (Logo L3) -->
+  <header class="encabezado" id="top">
+    <div class="contenedor header-contenido">
+      <a href="#inicio" class="logo" aria-label="A Plomo, ir al inicio">
+        <svg class="logo-emblema" viewBox="0 0 80 80" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="40" cy="40" r="35" fill="#181C24" stroke="#94A3B8" stroke-width="2.4"/>
+          <circle cx="40" cy="40" r="29" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+          <path d="M22 22V56H56V49H29V22H22Z" fill="#D9A441" stroke="#FEF3C7" stroke-width="1.2" stroke-linejoin="round"/>
+          <line x1="25" y1="30" x2="29" y2="30" stroke="#181C24" stroke-width="1.6"/>
+          <line x1="25" y1="38" x2="29" y2="38" stroke="#181C24" stroke-width="1.6"/>
+          <line x1="25" y1="46" x2="29" y2="46" stroke="#181C24" stroke-width="1.6"/>
+          <line x1="38" y1="49" x2="38" y2="53" stroke="#181C24" stroke-width="1.6"/>
+          <line x1="46" y1="49" x2="46" y2="53" stroke="#181C24" stroke-width="1.6"/>
+          <g transform="rotate(-42 44 36)">
+            <rect x="41.5" y="25" width="5" height="33" rx="2" fill="#E2E8F0"/>
+            <path d="M31 19H54L58 24L54 28H31V19Z" fill="#F8FAFC" stroke="#181C24" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+          <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#E85D24" stroke="#FDE68A" stroke-width="1.1"/>
+        </svg>
+        <span class="logo-texto">
+          <span class="logo-nombre">A <span>PLOMO</span></span>
+          <span class="logo-bajada">Herrería a domicilio</span>
+        </span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#reserva" class="nav-cta">Reservar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- Presentación principal (Hero) -->
+    <section class="hero">
+      <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+          <h1>Herrería a domicilio, a medida y con turno al instante.</h1>
+          <p class="hero-bajada">
+            Reservá desde el celular o la computadora una visita técnica para tomar medidas o revisar una reparación.
+            Elegí tu horario disponible de lunes a viernes, conocé el importe exacto antes de confirmar y olvidate del ida y vuelta de mensajes.
+          </p>
+
+          <ul class="hero-puntos">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              <span>Visitas de 60 min</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <span>Tarifa transparente</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Confirmación inmediata</span>
+            </li>
+          </ul>
+
+          <div class="hero-acciones">
+            <a href="#reserva" class="btn-primario">
+              <span>Agendar visita ahora</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#servicios" class="btn-secundario">Ver visitas y precios</a>
+          </div>
+        </div>
+
+        <!-- Tablero de taller remachado -->
+        <aside class="tablero-taller chapa-remachada" aria-label="Tablero de agenda y tarifa en vivo">
+          <span class="remache tl" aria-hidden="true"></span>
+          <span class="remache tr" aria-hidden="true"></span>
+          <span class="remache bl" aria-hidden="true"></span>
+          <span class="remache br" aria-hidden="true"></span>
+
+          <div class="tablero-cabecera">
+            <span class="estado-vivo">
+              <span class="pulso-brasa" aria-hidden="true"></span>
+              Agenda abierta
+            </span>
+            <span class="tablero-cupos" id="cuposHero">7 cupos disponibles</span>
+          </div>
+
+          <dl class="tablero-datos">
+            <div class="tablero-dato">
+              <dt>Tarifa base de visita</dt>
+              <dd class="mono">$20.000 <span class="nota-iva">+ IVA (21%)</span></dd>
+            </div>
+            <div class="tablero-dato">
+              <dt>Duración en agenda</dt>
+              <dd class="mono">60 minutos</dd>
+            </div>
+            <div class="tablero-dato">
+              <dt>Días y horarios de atención</dt>
+              <dd class="mono">Lun a Vie · 09:00 a 18:00 hs</dd>
+            </div>
+            <div class="tablero-dato">
+              <dt>Descuento VIP o cupón vigente</dt>
+              <dd class="cupon-texto">20% OFF con cupón o cliente VIP</dd>
+            </div>
+          </dl>
+
+          <a href="#reserva" class="tablero-enlace">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Reservar lugar en agenda</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Catálogo de servicios -->
+    <section id="servicios" class="seccion seccion-servicios revelar">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Nuestros Servicios</h2>
+          <p>Dos visitas técnicas diseñadas para darte un diagnóstico preciso o las medidas exactas sin sorpresas.</p>
+        </div>
+
+        <div class="grilla-servicios">
+
+          <article class="tarjeta-servicio chapa-remachada" data-servicio="Visita para tomar medidas">
+            <span class="remache tl" aria-hidden="true"></span>
+            <span class="remache tr" aria-hidden="true"></span>
+            <span class="remache bl" aria-hidden="true"></span>
+            <span class="remache br" aria-hidden="true"></span>
+
+            <div class="tarjeta-superior">
+              <div class="tarjeta-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"></path>
+                  <path d="m7.5 10.5 2 2"></path>
+                  <path d="m10.5 7.5 2 2"></path>
+                  <path d="m13.5 4.5 2 2"></path>
+                  <path d="m4.5 13.5 2 2"></path>
+                </svg>
+              </div>
+              <span class="badge">Presupuesto a medida</span>
+            </div>
+
+            <div class="tarjeta-cuerpo">
+              <h3>Visita para tomar medidas</h3>
+              <p class="descripcion">
+                Relevamiento técnico en tu domicilio para presupuestar rejas, portones, techos, escaleras o estructuras de hierro a medida.
+              </p>
+              <ul class="lista-incluye">
+                <li>Medición exacta en obra o vivienda</li>
+                <li>Evaluación de anclajes y materiales</li>
+                <li>Asesoramiento directo para tu presupuesto</li>
+              </ul>
+            </div>
+
+            <div class="tarjeta-pie">
+              <div class="meta-servicio">
+                <span class="duracion">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                  60 min
+                </span>
+                <span class="precio mono">$20.000 <small>+ IVA</small></span>
+              </div>
+              <button type="button" class="btn-elegir-servicio" data-servicio="Visita para tomar medidas">
+                Elegir esta visita
+              </button>
+            </div>
+          </article>
+
+          <article class="tarjeta-servicio chapa-remachada" data-servicio="Visita para revisar una reparación">
+            <span class="remache tl" aria-hidden="true"></span>
+            <span class="remache tr" aria-hidden="true"></span>
+            <span class="remache bl" aria-hidden="true"></span>
+            <span class="remache br" aria-hidden="true"></span>
+
+            <div class="tarjeta-superior">
+              <div class="tarjeta-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
+                </svg>
+              </div>
+              <span class="badge">Diagnóstico técnico</span>
+            </div>
+
+            <div class="tarjeta-cuerpo">
+              <h3>Visita para revisar una reparación</h3>
+              <p class="descripcion">
+                Inspección en domicilio cuando un portón dejó de cerrar bien, cedió una bisagra o necesitás reforzar soldaduras y cierres.
+              </p>
+              <ul class="lista-incluye">
+                <li>Revisión de hojas, guías y bisagras</li>
+                <li>Diagnóstico de cerraduras y soldaduras</li>
+                <li>Plan de reparación claro antes de trabajar</li>
+              </ul>
+            </div>
+
+            <div class="tarjeta-pie">
+              <div class="meta-servicio">
+                <span class="duracion">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                  60 min
+                </span>
+                <span class="precio mono">$20.000 <small>+ IVA</small></span>
+              </div>
+              <button type="button" class="btn-elegir-servicio" data-servicio="Visita para revisar una reparación">
+                Elegir esta visita
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trabajos de herrería que realizamos + reparaciones -->
+    <section id="trabajos" class="seccion seccion-trabajos revelar">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Trabajos que Realizamos en Herrería</h2>
+          <p>Hacemos todo tipo de trabajos de herrería desde cero y a medida. Tocá cualquiera para agendar la visita correspondiente.</p>
+        </div>
+
+        <div class="grilla-trabajos">
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="8" y1="4" x2="8" y2="20"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <line x1="16" y1="4" x2="16" y2="20"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Rejas a medida</span>
+            <span class="trabajo-desc">Ventanas, frentes y cerramientos seguros hechos a escuadra.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"></path>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <circle cx="9.5" cy="12" r="1"></circle>
+                <circle cx="14.5" cy="12" r="1"></circle>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Portones y cierres</span>
+            <span class="trabajo-desc">Corredizos, levadizos o de abrir reforzados a pedido.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18h18"></path>
+                <path d="M4 9h16"></path>
+                <line x1="6" y1="9" x2="6" y2="18"></line>
+                <line x1="10" y1="9" x2="10" y2="18"></line>
+                <line x1="14" y1="9" x2="14" y2="18"></line>
+                <line x1="18" y1="9" x2="18" y2="18"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Barandas</span>
+            <span class="trabajo-desc">Balcones, frentes, pasamanos y protecciones de altura.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h16"></path>
+                <path d="M6 20V8l6-4 6 4v12"></path>
+                <line x1="6" y1="13" x2="18" y2="13"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Estructuras</span>
+            <span class="trabajo-desc">Columnas, vigas, entrepisos y soportes metálicos de obra.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para revisar una reparación">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L14.2 7.8L20 10L14.2 12.2L12 18L9.8 12.2L4 10L9.8 7.8Z"></path>
+                <line x1="4" y1="21" x2="20" y2="21"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Soldaduras y bisagras</span>
+            <span class="trabajo-desc">Refuerzos estructurales, herrajes, cerraduras y ajustes.</span>
+            <span class="trabajo-accion">Agendar revisión</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h4v-4h4v-4h4V8h4"></path>
+                <path d="M4 13l12-9"></path>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Escaleras</span>
+            <span class="trabajo-desc">Rectas, en L, caracol o compensadas de hierro y madera.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h10l6 6H4V7z"></path>
+                <line x1="6" y1="13" x2="6" y2="20"></line>
+                <line x1="6" y1="17" x2="12" y2="13"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Aleritos</span>
+            <span class="trabajo-desc">Protección para puertas, accesos, ventanas y cocheras.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 11l10-6 10 6"></path>
+                <path d="M4 11v9h16v-9"></path>
+                <line x1="8" y1="11" x2="8" y2="20"></line>
+                <line x1="16" y1="11" x2="16" y2="20"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Techos</span>
+            <span class="trabajo-desc">Techos metálicos, pérgolas, quinchos y galerías completas.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="4" rx="1"></rect>
+                <path d="M6 11v7"></path>
+                <path d="M18 11v7"></path>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Piso flotante</span>
+            <span class="trabajo-desc">Bastidores, nivelaciones y estructuras metálicas de apoyo.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+
+          <button type="button" class="tarjeta-trabajo" data-servicio="Visita para tomar medidas">
+            <span class="trabajo-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
+              </svg>
+            </span>
+            <span class="trabajo-titulo">Todo tipo de herrería</span>
+            <span class="trabajo-desc">Trabajos especiales y proyectos a pedido según tu necesidad.</span>
+            <span class="trabajo-accion">Agendar medidas</span>
+          </button>
+        </div>
+
+        <!-- Bloque destacado de reparaciones -->
+        <div class="banner-reparaciones chapa-remachada">
+          <span class="remache tl" aria-hidden="true"></span>
+          <span class="remache tr" aria-hidden="true"></span>
+          <span class="remache bl" aria-hidden="true"></span>
+          <span class="remache br" aria-hidden="true"></span>
+
+          <div class="banner-rep-texto">
+            <span class="banner-rep-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>También hacemos reparaciones</h3>
+              <p>
+                ¿Tenés un portón que dejó de cerrar bien, una reja floja, bisagras vencidas, cerraduras trabadas o soldaduras por reforzar?
+                Visitamos tu domicilio para revisarlo y darte una solución concreta.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" class="btn-reparacion" id="btnIrReparacion">
+            Solicitar visita de reparación
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="como-funciona" class="seccion seccion-pasos revelar">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Cómo Funciona tu Reserva</h2>
+          <p>Agenda unificada para que coordines la visita en el horario en que estás en casa, sin superposiciones.</p>
+        </div>
+
+        <ol class="pasos-lista">
+          <li class="paso-item">
+            <span class="paso-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Elegís el tipo de visita</h3>
+              <p>Seleccionás toma de medidas o revisión de reparación y ves la tarifa exacta con IVA antes de confirmar.</p>
+            </div>
+          </li>
+
+          <li class="paso-item">
+            <span class="paso-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <div>
+              <h3>Definís día hábil y horario</h3>
+              <p>Bloqueás un turno de 60 minutos de lunes a viernes en el horario que mejor te quede.</p>
+            </div>
+          </li>
+
+          <li class="paso-item">
+            <span class="paso-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+            <div>
+              <h3>Confirmación inmediata</h3>
+              <p>Obtenés al instante el comprobante en pantalla con tu código de reserva y el detalle final.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Consola de reserva en dos columnas -->
+    <section id="reserva" class="seccion seccion-reserva-envoltura revelar">
+      <div class="contenedor">
+        <div class="seccion-reserva" id="panelReserva">
+          <div class="reserva-cabecera">
+            <h2>Solicitá tu Turno</h2>
+            <p>Configurá tu visita de lunes a viernes y revisá tu orden de reserva en tiempo real antes de confirmar.</p>
+          </div>
+
+          <form id="formTurno" class="reserva-estudio">
+
+            <!-- Columna izquierda: Configuración y datos -->
+            <div class="reserva-col-datos chapa-remachada">
+              <span class="remache tl" aria-hidden="true"></span>
+              <span class="remache tr" aria-hidden="true"></span>
+              <span class="remache bl" aria-hidden="true"></span>
+              <span class="remache br" aria-hidden="true"></span>
+
+              <!-- Bloque 1: Tipo de visita -->
+              <div class="estudio-bloque">
+                <h3 class="estudio-titulo">1. Tipo de visita</h3>
+
+                <div class="selector-servicio-visual" role="group" aria-label="Tipo de visita">
+                  <button type="button" class="opcion-servicio" data-servicio="Visita para tomar medidas">
+                    <strong>Visita para tomar medidas</strong>
+                    <span class="mono">$20.000 + IVA · 60 min</span>
+                  </button>
+                  <button type="button" class="opcion-servicio" data-servicio="Visita para revisar una reparación">
+                    <strong>Visita para revisar una reparación</strong>
+                    <span class="mono">$20.000 + IVA · 60 min</span>
+                  </button>
+                </div>
+
+                <input type="hidden" id="servicio" name="servicio" value="">
+              </div>
+
+              <!-- Bloque 2: Agenda Lun a Vie y horario -->
+              <div class="estudio-bloque">
+                <div class="estudio-bloque-head">
+                  <h3 class="estudio-titulo">2. Día hábil y horario</h3>
+                  <span class="nota-lunes-viernes">Atención de lunes a viernes</span>
+                </div>
+
+                <div class="calendario-taller" id="calendarioTaller" aria-label="Calendario de días hábiles de lunes a viernes">
+                  <div class="cal-cabecera">
+                    <button type="button" class="cal-nav" id="btnMesAnterior" aria-label="Mes anterior">&lsaquo;</button>
+                    <span class="cal-mes" id="mesCalendario">Diciembre 2026</span>
+                    <button type="button" class="cal-nav" id="btnMesSiguiente" aria-label="Mes siguiente">&rsaquo;</button>
+                  </div>
+                  <div class="cal-semana" aria-hidden="true">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span class="fin-semana">Sáb</span>
+                    <span class="fin-semana">Dom</span>
+                  </div>
+                  <div class="cal-dias" id="diasCalendario"></div>
+                </div>
+
+                <input type="hidden" id="fecha" name="fecha" value="">
+                <input type="hidden" id="hora" name="hora" value="">
+
+                <div class="bloque-chips">
+                  <span class="label-simulado">Horarios disponibles para el día elegido</span>
+                  <div class="chips-horarios" id="chipsHorarios" role="group" aria-label="Horarios disponibles">
+                    <button type="button" class="chip-hora" data-hora="09:00">09:00 hs</button>
+                    <button type="button" class="chip-hora" data-hora="10:30">10:30 hs</button>
+                    <button type="button" class="chip-hora" data-hora="12:00">12:00 hs</button>
+                    <button type="button" class="chip-hora" data-hora="13:30">13:30 hs</button>
+                    <button type="button" class="chip-hora" data-hora="15:00">15:00 hs</button>
+                    <button type="button" class="chip-hora" data-hora="16:30">16:30 hs</button>
+                    <button type="button" class="chip-hora" data-hora="18:00">18:00 hs</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloque 3: Tus datos -->
+              <div class="estudio-bloque">
+                <h3 class="estudio-titulo">3. Tus datos de contacto</h3>
+
+                <div class="campo">
+                  <label for="nombre">Nombre y Apellido *</label>
+                  <input type="text" id="nombre" name="nombre" placeholder="Ej: Jorge Martínez" autocomplete="name" required>
+                </div>
+
+                <div class="grupo-doble">
+                  <div class="campo">
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" autocomplete="email" required>
+                  </div>
+
+                  <div class="campo">
+                    <label for="telefono">Teléfono de Contacto *</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: +54 9 11 3544-9212" autocomplete="tel" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloque 4: Cupón y verificación VIP -->
+              <div class="estudio-bloque estudio-bloque-ultimo">
+                <h3 class="estudio-titulo">4. Cupón y beneficio VIP</h3>
+
+                <div class="grupo-doble">
+                  <div class="campo">
+                    <label for="cupon">Cupón promocional (opcional)</label>
+                    <input type="text" id="cupon" name="cupon" placeholder="Ej: TU-CUPON-2026" autocomplete="off">
+                    <span id="estadoCupon" class="estado-campo" aria-live="polite"></span>
+                  </div>
+
+                  <div class="campo">
+                    <span class="label-simulado">Beneficio de cliente</span>
+                    <label class="casilla-vip" for="esVip">
+                      <input type="checkbox" id="esVip" name="esVip">
+                      <span>Soy cliente VIP (20% OFF)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Verificación VIP por nombre -->
+                <div id="verificacionVip" class="verificacion-vip oculta">
+                  <label for="nombreVip">Verifíquelo con su nombre</label>
+                  <div class="vip-fila">
+                    <input type="text" id="nombreVip" name="nombreVip" placeholder="Ej: Nombre y apellido del cliente" autocomplete="off">
+                    <button type="button" class="btn-verificar-vip" id="btnVerificarVip">Verificar</button>
+                  </div>
+                  <span id="estadoVip" class="estado-campo" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Orden de visita en vivo (sticky) -->
+            <aside class="reserva-col-resumen chapa-remachada" aria-label="Resumen de tu orden de visita">
+              <span class="remache tl" aria-hidden="true"></span>
+              <span class="remache tr" aria-hidden="true"></span>
+              <span class="remache bl" aria-hidden="true"></span>
+              <span class="remache br" aria-hidden="true"></span>
+
+              <div class="orden-cabecera">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <h3>Orden de Visita</h3>
+              </div>
+
+              <dl class="orden-meta">
+                <div class="orden-meta-item">
+                  <dt>Servicio elegido</dt>
+                  <dd id="resumenServicio">Sin seleccionar</dd>
+                </div>
+                <div class="orden-meta-item">
+                  <dt>Día y horario</dt>
+                  <dd id="resumenFechaHora" class="mono">A definir (Lun a Vie)</dd>
+                </div>
+                <div class="orden-meta-item">
+                  <dt>Beneficio aplicado</dt>
+                  <dd id="resumenBeneficio">Tarifa estándar</dd>
+                </div>
+              </dl>
+
+              <div id="resumenTarifa" class="resumen-tarifa" aria-live="polite">
+                <div class="resumen-filas">
+                  <div class="fila-resumen">
+                    <span>Precio base (60 min)</span>
+                    <span id="resumenBase" class="mono">$20.000</span>
+                  </div>
+                  <div class="fila-resumen fila-descuento oculta" id="filaDescuento">
+                    <span>Descuento 20% (VIP / cupón)</span>
+                    <span id="resumenDescuento" class="mono">-$4.000</span>
+                  </div>
+                  <div class="fila-resumen">
+                    <span>IVA (21%)</span>
+                    <span id="resumenIva" class="mono">$4.200</span>
+                  </div>
+                  <div class="fila-resumen fila-total">
+                    <span>Total a pagar</span>
+                    <span id="resumenTotal" class="mono total-cifra">$24.200</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Alerta de validación / agenda -->
+              <div id="mensajeError" class="alerta-error oculta" role="alert"></div>
+
+              <button type="submit" class="btn-submit" id="btnSubmit">
+                <span>Confirmar Reserva</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+
+              <p class="orden-pie-nota">
+                Confirmás el horario al instante y abonás la visita según el detalle acordado.
+              </p>
+            </aside>
+
+          </form>
+
+          <!-- Pantalla de confirmación dinámica -->
+          <div id="mensajeConfirmacion" class="confirmacion oculta" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página profesional con licencias -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="footer-superior">
+
+        <div class="footer-col footer-col-marca">
+          <a href="#inicio" class="logo footer-logo" aria-label="A Plomo, volver al inicio">
+            <svg class="logo-emblema" viewBox="0 0 80 80" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="35" fill="#181C24" stroke="#94A3B8" stroke-width="2.4"/>
+              <circle cx="40" cy="40" r="29" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <path d="M22 22V56H56V49H29V22H22Z" fill="#D9A441" stroke="#FEF3C7" stroke-width="1.2" stroke-linejoin="round"/>
+              <line x1="25" y1="30" x2="29" y2="30" stroke="#181C24" stroke-width="1.6"/>
+              <line x1="25" y1="38" x2="29" y2="38" stroke="#181C24" stroke-width="1.6"/>
+              <line x1="25" y1="46" x2="29" y2="46" stroke="#181C24" stroke-width="1.6"/>
+              <line x1="38" y1="49" x2="38" y2="53" stroke="#181C24" stroke-width="1.6"/>
+              <line x1="46" y1="49" x2="46" y2="53" stroke="#181C24" stroke-width="1.6"/>
+              <g transform="rotate(-42 44 36)">
+                <rect x="41.5" y="25" width="5" height="33" rx="2" fill="#E2E8F0"/>
+                <path d="M31 19H54L58 24L54 28H31V19Z" fill="#F8FAFC" stroke="#181C24" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#E85D24" stroke="#FDE68A" stroke-width="1.1"/>
+            </svg>
+            <span class="logo-texto">
+              <span class="logo-nombre">A <span>PLOMO</span></span>
+              <span class="logo-bajada">Herrería a domicilio</span>
+            </span>
+          </a>
+          <p class="footer-descripcion">
+            Plataforma de turnos online para visitas técnicas de herrería a domicilio: toma de medidas y revisión de reparaciones con agenda organizada y precios transparentes.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación y Turnos</h4>
+          <ul class="footer-enlaces">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios y tarifas</a></li>
+            <li><a href="#trabajos">Trabajos de herrería</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#reserva">Solicitar turno</a></li>
+          </ul>
+          <p class="footer-horario">
+            <strong>Franja de visitas:</strong> Lunes a viernes de 09:00 a 18:00 hs (turnos cada 1 h 30 min)
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Licencias y Aviso Legal</h4>
+          <div class="licencia-caja">
+            <div class="licencia-cabecera">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>Licencia MIT (Código Abierto)</span>
+            </div>
+            <p>
+              Software educativo y demostrativo desarrollado por <strong>Alejo Martínez</strong> para el <em>Proyecto Integrador Módulo 5 (5.11) — Fundación Pescar</em>.
+            </p>
+            <p>
+              Importes expresados en pesos argentinos (ARS) con IVA (21%) detallado antes de confirmar. Esta plataforma no realiza cobros electrónicos automáticos.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-inferior">
+        <p>&copy; 2026 A Plomo — Alejo Martínez. Todos los derechos reservados.</p>
+        <div class="footer-meta-der">
+          <span class="mono footer-tag">Licencia MIT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante para volver arriba -->
+  <button type="button" id="btnSubir" class="btn-subir-flotante" aria-label="Volver arriba" title="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="6 11 12 5 18 11"></polyline>
+    </svg>
+  </button>
+
+  <!-- Script de JavaScript vinculado con defer -->
+  <script src="app.js" defer></script>
+</body>
+</html>
