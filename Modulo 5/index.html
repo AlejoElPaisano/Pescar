@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Plomo — Herrería y Visitas a Domicilio</title>
   <!-- Favicon F2: Yunque Incandescente -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27%2314171D%27%20stroke%3D%27%23334155%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M32%2010L34%2015.5L39.5%2017.5L34%2019.5L32%2025L30%2019.5L24.5%2017.5L30%2015.5Z%27%20fill%3D%27%23FBBF24%27%2F%3E%3Cpath%20d%3D%27M8%2029H48L56%2033L46%2038H41V46L48%2052V56H16V52L23%2046V38H17C11%2038%207%2034.5%208%2029Z%27%20fill%3D%27%23E85D24%27%20stroke%3D%27%23FDBA74%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27%2314171D%27%20stroke%3D%27%23334155%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M32%2010L34%2015.5L39.5%2017.5L34%2019.5L32%2025L30%2019.5L24.5%2017.5L30%2015.5Z%27%20fill%3D%27%23FBBF24%27%2F%3E%3Cpath%20d%3D%27M8%2029H48L56%2033L46%2038H41V46L48%2052V56H16V52L23%2046V38H17C11%2038%207%2034.5%208%2029Z%27%20fill%3D%27%23D4922A%27%20stroke%3D%27%23F5D58E%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
             <rect x="41.5" y="25" width="5" height="33" rx="2" fill="#E2E8F0"/>
             <path d="M31 19H54L58 24L54 28H31V19Z" fill="#F8FAFC" stroke="#181C24" stroke-width="1.4" stroke-linejoin="round"/>
           </g>
-          <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#E85D24" stroke="#FDE68A" stroke-width="1.1"/>
+          <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#D4922A" stroke="#FDE68A" stroke-width="1.1"/>
         </svg>
         <span class="logo-texto">
           <span class="logo-nombre">A <span>PLOMO</span></span>
@@ -42,6 +42,23 @@
         <a href="#servicios">Servicios</a>
         <a href="#trabajos">Trabajos</a>
         <a href="#como-funciona">Cómo funciona</a>
+        <button type="button" id="btnTema" class="btn-tema" aria-label="Cambiar a modo claro" title="Cambiar entre modo oscuro y claro">
+          <svg class="icono-sol" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icono-luna" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="btn-tema-texto">Claro</span>
+        </button>
         <a href="#reserva" class="nav-cta">Reservar turno</a>
       </nav>
     </div>
@@ -507,6 +524,11 @@
                 </div>
 
                 <input type="hidden" id="servicio" name="servicio" value="">
+
+                <div class="campo">
+                  <label for="descripcionTrabajo">¿Qué trabajo querés hacer o revisar? <span class="label-opcional">(opcional)</span></label>
+                  <textarea id="descripcionTrabajo" name="descripcionTrabajo" rows="3" maxlength="350" placeholder="Ej: Necesito tomar medidas para una reja de ventana de 1,50 x 1,20 m, o revisar un portón corredizo que se traba..."></textarea>
+                </div>
               </div>
 
               <!-- Bloque 2: Agenda Lun a Vie y horario -->
@@ -568,7 +590,8 @@
 
                   <div class="campo">
                     <label for="telefono">Teléfono de Contacto *</label>
-                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: +54 9 11 3544-9212" autocomplete="tel" required>
+                    <input type="tel" id="telefono" name="telefono" inputmode="tel" placeholder="Ej: +54 9 11 3544-9212" autocomplete="tel" required>
+                    <span id="estadoTelefono" class="estado-campo" aria-live="polite"></span>
                   </div>
                 </div>
               </div>
@@ -703,7 +726,7 @@
                 <rect x="41.5" y="25" width="5" height="33" rx="2" fill="#E2E8F0"/>
                 <path d="M31 19H54L58 24L54 28H31V19Z" fill="#F8FAFC" stroke="#181C24" stroke-width="1.4" stroke-linejoin="round"/>
               </g>
-              <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#E85D24" stroke="#FDE68A" stroke-width="1.1"/>
+              <path class="logo-chispa" d="M40 31L42 36.5L47.5 38.5L42 40.5L40 46L38 40.5L32.5 38.5L38 36.5Z" fill="#D4922A" stroke="#FDE68A" stroke-width="1.1"/>
             </svg>
             <span class="logo-texto">
               <span class="logo-nombre">A <span>PLOMO</span></span>

@@ -18,6 +18,7 @@ const NOMBRES_MESES = [
 
 let cuposDisponibles = 7;
 let ultimoTotalMostrado = null;
+let timersAtornilladora = [];
 const reservasRegistradas = [];
 
 // Estado de navegación del calendario (mes/año actual en hora local)
@@ -72,6 +73,9 @@ const diasCalendario = document.querySelector('#diasCalendario');
 const btnMesAnterior = document.querySelector('#btnMesAnterior');
 const btnMesSiguiente = document.querySelector('#btnMesSiguiente');
 const btnSubir = document.querySelector('#btnSubir');
+const btnTema = document.querySelector('#btnTema');
+const inputDescripcion = document.querySelector('#descripcionTrabajo');
+const estadoTelefono = document.querySelector('#estadoTelefono');
 
 // ==========================================================================
 // UTILIDADES DE FORMATO, FECHA LOCAL Y NORMALIZACIÓN
@@ -512,8 +516,100 @@ function iniciarBotonSubir() {
 }
 
 // ==========================================================================
-// ESCUCHADOR DE EVENTOS (SUBMIT DEL FORMULARIO)
+// MODO OSCURO / MODO CLARO
 // ==========================================================================
+function iniciarSelectorTema() {
+  function aplicarTema(tema) {
+    const esClaro = tema === 'claro';
+    document.documentElement.setAttribute('data-tema', esClaro ? 'claro' : 'oscuro');
+
+    if (btnTema) {
+      const textoBtn = btnTema.querySelector('.btn-tema-texto');
+      if (textoBtn) {
+        textoBtn.textContent = esClaro ? 'Oscuro' : 'Claro';
+      }
+      btnTema.setAttribute('aria-label', esClaro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    }
+  }
+
+  let temaGuardado = 'oscuro';
+  try {
+    const guardado = localStorage.getItem('aplomo-tema');
+    if (guardado === 'claro' || guardado === 'oscuro') {
+      temaGuardado = guardado;
+    }
+  } catch (e) {}
+
+  aplicarTema(temaGuardado);
+
+  if (btnTema) {
+    btnTema.addEventListener('click', function () {
+      const temaActual = document.documentElement.getAttribute('data-tema');
+      const nuevoTema = temaActual === 'claro' ? 'oscuro' : 'claro';
+      aplicarTema(nuevoTema);
+      try {
+        localStorage.setItem('aplomo-tema', nuevoTema);
+      } catch (e) {}
+    });
+  }
+}
+
+// ==========================================================================
+// VALIDACIÓN DE TELÉFONO Y ESCUCHADOR DE EVENTOS (SUBMIT DEL FORMULARIO)
+// ==========================================================================
+function contarDigitosTelefono(valor) {
+  return valor.replace(/\D/g, '').length;
+}
+
+function validarTelefono(valor) {
+  const limpio = valor.trim();
+  if (!limpio) {
+    return { valido: false, mensaje: 'Ingresá tu teléfono de contacto (mínimo 10 dígitos).' };
+  }
+  if (!/^\+?[\d\s()-]+$/.test(limpio)) {
+    return { valido: false, mensaje: 'El teléfono solo puede incluir números, espacios, guiones, paréntesis o + inicial.' };
+  }
+  const digitos = contarDigitosTelefono(limpio);
+  if (digitos < 10) {
+    return { valido: false, mensaje: `El teléfono debe tener al menos 10 dígitos (ingresaste ${digitos}).` };
+  }
+  if (digitos > 15) {
+    return { valido: false, mensaje: 'El teléfono es demasiado largo (máximo 15 dígitos).' };
+  }
+  return { valido: true, mensaje: '' };
+}
+
+function actualizarEstadoTelefonoUI(mostrarSiVacio) {
+  if (!estadoTelefono) return true;
+  const valor = inputTelefono.value.trim();
+  if (valor === '' && !mostrarSiVacio) {
+    estadoTelefono.textContent = '';
+    estadoTelefono.className = 'estado-campo';
+    return false;
+  }
+  const resultado = validarTelefono(valor);
+  if (resultado.valido) {
+    estadoTelefono.textContent = '';
+    estadoTelefono.className = 'estado-campo';
+    return true;
+  }
+  estadoTelefono.textContent = resultado.mensaje;
+  estadoTelefono.className = 'estado-campo error';
+  return false;
+}
+
+if (inputTelefono) {
+  inputTelefono.addEventListener('blur', function () {
+    actualizarEstadoTelefonoUI(false);
+  });
+
+  inputTelefono.addEventListener('input', function () {
+    if (estadoTelefono && estadoTelefono.textContent !== '') {
+      actualizarEstadoTelefonoUI(false);
+    }
+  });
+}
+
 function mostrarError(mensaje) {
   contenedorError.textContent = mensaje;
   contenedorError.classList.remove('oculta');
@@ -538,6 +634,7 @@ formularioTurno.addEventListener('submit', function (evento) {
   const fecha = inputFecha.value;
   const hora = inputHora.value;
   const cupon = inputCupon.value.trim();
+  const descripcionTrabajo = inputDescripcion ? inputDescripcion.value.trim() : '';
   const vipVerificado = esNombreVipVerificado();
 
   // Validaciones operativas específicas
@@ -571,6 +668,14 @@ formularioTurno.addEventListener('submit', function (evento) {
     return;
   }
 
+  const validacionTel = validarTelefono(telefono);
+  if (!validacionTel.valido) {
+    actualizarEstadoTelefonoUI(true);
+    mostrarError(validacionTel.mensaje);
+    inputTelefono.focus();
+    return;
+  }
+
   if (cuposDisponibles <= 0) {
     mostrarError('Agenda completa por el momento. No quedan cupos disponibles.');
     return;
@@ -595,6 +700,7 @@ formularioTurno.addEventListener('submit', function (evento) {
     email: email,
     telefono: telefono,
     servicio: servicio,
+    descripcionTrabajo: descripcionTrabajo || 'Sin detalle adicional',
     duracionMinutos: DURACION_MINUTOS,
     fecha: formatearFechaLatina(fecha),
     fechaISO: fecha,
@@ -622,6 +728,10 @@ formularioTurno.addEventListener('submit', function (evento) {
 
   // 6. Limpiar los casilleros del formulario y restaurar estado visual
   formularioTurno.reset();
+  if (estadoTelefono) {
+    estadoTelefono.textContent = '';
+    estadoTelefono.className = 'estado-campo';
+  }
   inputServicio.value = '';
   inputFecha.value = '';
   inputHora.value = '';
@@ -634,14 +744,103 @@ formularioTurno.addEventListener('submit', function (evento) {
 // ==========================================================================
 // FUNCIÓN PARA RENDERIZAR LA CONFIRMACIÓN EN EL DOM
 // ==========================================================================
+function limpiarTimersAtornilladora() {
+  timersAtornilladora.forEach(function (idTimer) {
+    clearTimeout(idTimer);
+  });
+  timersAtornilladora = [];
+}
+
+function animarAtornilladoConfirmacion() {
+  limpiarTimersAtornilladora();
+
+  const atornilladora = document.querySelector('#atornilladoraAnim');
+  const tornillos = [
+    contenedorMensaje.querySelector('.tornillo-confirmacion.tl'),
+    contenedorMensaje.querySelector('.tornillo-confirmacion.tr'),
+    contenedorMensaje.querySelector('.tornillo-confirmacion.br'),
+    contenedorMensaje.querySelector('.tornillo-confirmacion.bl')
+  ].filter(Boolean);
+
+  if (!atornilladora || tornillos.length === 0) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tornillos.forEach(function (tornillo) {
+      tornillo.classList.add('fijado');
+    });
+    return;
+  }
+
+  const anchoTaladro = atornilladora.offsetWidth || 82;
+  const altoTaladro = atornilladora.offsetHeight || 84;
+  const puntaXRatio = 0.0036;
+  const puntaYRatio = 0.1458;
+
+  let tiempo = 340;
+  tornillos.forEach(function (tornillo, indice) {
+    const tPosicionar = setTimeout(function () {
+      const centroX = tornillo.offsetLeft + tornillo.offsetWidth / 2;
+      const centroY = tornillo.offsetTop + tornillo.offsetHeight / 2;
+      const esDerecha = tornillo.classList.contains('tr') || tornillo.classList.contains('br');
+      const offsetPuntaX = esDerecha ? anchoTaladro * (1 - puntaXRatio) : anchoTaladro * puntaXRatio;
+      const offsetPuntaY = altoTaladro * puntaYRatio;
+      atornilladora.classList.toggle('espejado', esDerecha);
+      atornilladora.style.left = `${Math.round(centroX - offsetPuntaX)}px`;
+      atornilladora.style.top = `${Math.round(centroY - offsetPuntaY)}px`;
+      if (indice === 0) {
+        atornilladora.classList.add('activa');
+      }
+    }, tiempo);
+    timersAtornilladora.push(tPosicionar);
+
+    tiempo += 270;
+
+    const tAtornillar = setTimeout(function () {
+      atornilladora.classList.add('trabajando');
+      tornillo.classList.add('atornillando');
+    }, tiempo);
+    timersAtornilladora.push(tAtornillar);
+
+    tiempo += 380;
+
+    const tFijar = setTimeout(function () {
+      atornilladora.classList.remove('trabajando');
+      tornillo.classList.remove('atornillando');
+      tornillo.classList.add('fijado');
+    }, tiempo);
+    timersAtornilladora.push(tFijar);
+
+    tiempo += 90;
+  });
+
+  const tSalir = setTimeout(function () {
+    atornilladora.classList.remove('activa');
+    atornilladora.classList.add('saliendo');
+  }, tiempo);
+  timersAtornilladora.push(tSalir);
+}
+
 function mostrarConfirmacion(reserva) {
   const detalleDescuento = reserva.descuento > 0
     ? `<li><strong>Descuento (20%):</strong> <span class="mono">-${formatearPesos(reserva.descuento)}</span></li>`
     : '';
 
+  const detalleTrabajoHtml = reserva.descripcionTrabajo && reserva.descripcionTrabajo !== 'Sin detalle adicional'
+    ? `<li><strong>Detalle del trabajo:</strong> <span>${escaparHtml(reserva.descripcionTrabajo)}</span></li>`
+    : '';
+
   const codigoTexto = `#${reserva.id}`;
 
   contenedorMensaje.innerHTML = `
+    <span class="tornillo-confirmacion tl" aria-hidden="true"></span>
+    <span class="tornillo-confirmacion tr" aria-hidden="true"></span>
+    <span class="tornillo-confirmacion br" aria-hidden="true"></span>
+    <span class="tornillo-confirmacion bl" aria-hidden="true"></span>
+    <div class="atornilladora-anim" id="atornilladoraAnim" aria-hidden="true">
+      <div class="atornilladora-cuerpo">
+        <img src="taladro-percutor.png" alt="" class="taladro-img" width="82" height="84" draggable="false">
+      </div>
+    </div>
     <div class="confirmacion-cabecera">
       <span class="confirmacion-icono" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -653,6 +852,7 @@ function mostrarConfirmacion(reserva) {
     <p>Gracias <strong>${escaparHtml(reserva.cliente)}</strong>, registramos tu visita de herrería en <strong>${escaparHtml(reserva.negocio)}</strong>.</p>
     <ul class="confirmacion-lista">
       <li><strong>Servicio:</strong> <span>${escaparHtml(reserva.servicio)} (${reserva.duracionMinutos} min)</span></li>
+      ${detalleTrabajoHtml}
       <li><strong>Fecha y horario:</strong> <span class="mono">${escaparHtml(reserva.fecha)} · ${escaparHtml(reserva.hora)} hs</span></li>
       <li><strong>Contacto:</strong> <span>${escaparHtml(reserva.email)} | ${escaparHtml(reserva.telefono)}</span></li>
       <li><strong>Precio base:</strong> <span class="mono">${formatearPesos(reserva.precioBase)}</span></li>
@@ -673,6 +873,7 @@ function mostrarConfirmacion(reserva) {
   contenedorMensaje.classList.remove('oculta');
   reiniciarAnimacion(contenedorMensaje, 'animar-rebote');
   contenedorMensaje.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  animarAtornilladoConfirmacion();
 
   const btnCopiarCodigo = document.querySelector('#btnCopiarCodigo');
   if (btnCopiarCodigo) {
@@ -690,6 +891,7 @@ function mostrarConfirmacion(reserva) {
   const btnNuevoTurno = document.querySelector('#btnNuevoTurno');
   if (btnNuevoTurno) {
     btnNuevoTurno.addEventListener('click', function () {
+      limpiarTimersAtornilladora();
       contenedorMensaje.classList.add('oculta');
       inputNombre.focus();
     });
@@ -699,6 +901,7 @@ function mostrarConfirmacion(reserva) {
 // ==========================================================================
 // INICIALIZACIÓN
 // ==========================================================================
+iniciarSelectorTema();
 actualizarIndicadorCupos();
 renderizarCalendario();
 actualizarResumenTarifa(false);
